@@ -1,0 +1,34 @@
+@startuml
+
+struct UART{
+  unsigned char char_buffer;
+  char str_buf[LEN_SIZE];
+  void (*uart_init)(struct UART*);
+  void (*INT_init)(struct UART *);
+  void (*USART_Receive)(struct UART *);
+  void (*USART_Transmit)(struct UART *, unsigned char data);
+  void (*USART_Transmit_str)(struct UART *, char* data);
+  void (*USART_Receive_str)(struct UART *);
+}
+
+struct Cursor{
+  unsigned char cursor;
+  void (*move_left)(struct Cursor *);
+  void (*move_right)(struct Cursor *);
+}
+
+struct Time{
+  unsigned char seconds;
+  unsigned char minutes;
+  unsigned char hours;
+  unsigned char* time_arr[3];
+  void (*add_by_user)(struct Time *, unsigned char);
+  void (*sub_by_user)(struct Time *, unsigned char);
+  void (*sub)(struct Time *);
+  void (*show)(struct Time *);
+  void (*init)(struct Time *);
+}
+
+Time --> Cursor
+
+@enduml
